@@ -19,8 +19,8 @@ export function PostContextProvider(props) {
       });
   }
   return (
-    <PostContextProvider value={{ getAllPosts }}>
+    <PostContext.Provider value={{ getAllPosts }}>
       {props.children}
-    </PostContextProvider>
+    </PostContext.Provider>
   );
 }
