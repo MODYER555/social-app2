@@ -1,0 +1,26 @@
+import axios from "axios";
+import { createContext } from "react";
+
+export let PostContext = createContext();
+
+export function PostContextProvider(props) {
+  function getAllPosts() {
+    axios
+      .get(`https://linked-posts.routemisr.com/posts?limit=50`, {
+        headers: {
+          token: localStorage.getItem("userToken"),
+        },
+      })
+      .then((res) => {
+        console.log(res);
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }
+  return (
+    <PostContextProvider value={{ getAllPosts }}>
+      {props.children}
+    </PostContextProvider>
+  );
+}
